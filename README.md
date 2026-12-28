@@ -16,8 +16,8 @@ The processed dataset is stored in Parquet format and an SQLite database, making
 
 | Resource | Link |
 |---|---|
-| Live Demo | [Add deployed application URL here] |
-| GitHub Repository | [Project 1 Repository](YOUR_REPOSITORY_URL) |
+| Live Demo | [https://network-intrusion-project-1.streamlit.app/] |
+| GitHub Repository | [Project 1 Repository](https://github.com/Imanfatima-ai/Network-intrusion-project-1) |
 | Dataset | [CIC-IDS2017 on Kaggle](https://www.kaggle.com/datasets/dhoogla/cicids2017) |
 
 ## Project Objectives
