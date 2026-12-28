@@ -5,7 +5,7 @@ import sqlite3
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
+from huggingface_hub import hf_hub_download
 
 # ============================================================
 # 1. CONFIGURATION
@@ -650,10 +650,17 @@ st.markdown(
 
 def open_connection():
     """Open a short-lived SQLite connection for a query."""
-    if not DB_PATH.exists():
-        raise FileNotFoundError(f"Database not found: {DB_PATH}")
-    return sqlite3.connect(str(DB_PATH), timeout=30)
 
+    if DB_PATH.exists():
+        database_path = DB_PATH
+    else:
+        database_path = hf_hub_download(
+            repo_id="elishbakanwal697/network-intrusion-detection-data",
+            filename="network_intrusion.db",
+            repo_type="dataset"
+        )
+
+    return sqlite3.connect(str(database_path), timeout=30)
 
 @st.cache_data(ttl=300, show_spinner=False)
 def query_db(sql, params=()):
