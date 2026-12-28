@@ -9,3 +9,4 @@ plotly
 streamlit
 sqlalchemy
 scikit-learn
+huggingface_hub
